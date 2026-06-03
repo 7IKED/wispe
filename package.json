@@ -1,0 +1,46 @@
+{
+  "name": "wispe",
+  "version": "3.0.0",
+  "description": "Wispe™ — Voice Agent Framework mit DkZ™ Hyperreal UI",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "test": "npx http-server ./src -p 8899 -c-1 --cors & npx testcafe chrome:headless tests/ --reporter spec",
+    "test:headed": "npx http-server ./src -p 8899 -c-1 --cors & npx testcafe chrome tests/ --reporter spec",
+    "build": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "author": "777 <devkitz@proton.me>",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "testcafe": "^3.7.4"
+  },
+  "build": {
+    "appId": "com.devkitz.wispe",
+    "productName": "Wispe",
+    "directories": {
+      "output": "build_out"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Wispe-${version}-portable.exe"
+    }
+  }
+}

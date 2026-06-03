@@ -1,0 +1,226 @@
+/* ═══════════════════════════════════════════
+   HYPERREAL.CSS — 8K Animation Layer
+   DkZ™ Hyperreal UI System
+   ═══════════════════════════════════════════ */
+
+/* ===== FRAMELESS TITLEBAR ===== */
+.titlebar-drag {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 32px;
+  -webkit-app-region: drag;
+  z-index: 100;
+  pointer-events: auto;
+}
+.titlebar-drag .window-controls {
+  position: absolute;
+  top: 0; right: 0;
+  display: flex;
+  -webkit-app-region: no-drag;
+}
+.titlebar-drag .win-btn {
+  width: 46px; height: 32px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.titlebar-drag .win-btn:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+.titlebar-drag .win-btn.close:hover { background: #e81123; color: #fff; }
+
+/* ===== 8K BADGE ===== */
+.badge-8k {
+  position: fixed;
+  top: 40px; left: 24px;
+  z-index: 10;
+  pointer-events: auto;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(4,4,6,0.6);
+  backdrop-filter: blur(12px);
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: hrIntroBadge 0.6s ease 2.2s forwards;
+}
+@keyframes hrIntroBadge { to { opacity: 1; transform: translateY(0); } }
+
+/* ===== CORNER DOTS ===== */
+.corner-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 0 20px rgba(250,30,78,0.3);
+  opacity: 0;
+  animation: hrIntroFade 0.6s ease 1.6s forwards;
+}
+.corner-dot:nth-child(1) { top: 40px; left: 40px; }
+.corner-dot:nth-child(2) { top: 40px; right: 120px; }
+.corner-dot:nth-child(3) { bottom: 40px; left: 40px; }
+.corner-dot:nth-child(4) { bottom: 40px; right: 120px; }
+
+/* ===== HEXAGON CANVAS ===== */
+#hexCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: hrIntroHex 2s ease 0.3s forwards;
+}
+@keyframes hrIntroHex { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== STANDBY OVERLAY ===== */
+#standbyOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 5;
+  pointer-events: none;
+  background: rgba(4,4,6,0.5);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+#standbyOverlay.active { opacity: 1; }
+#standbyMarquee {
+  position: absolute;
+  white-space: nowrap;
+  color: rgba(232,232,236,0.35);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  will-change: transform;
+  font-family: var(--font-mono);
+  text-shadow: 0 0 40px rgba(250,30,78,0.1);
+}
+
+/* ===== ACCENT LINE ===== */
+.accent-line-hr {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 8px 0;
+  opacity: 0;
+  animation: hrIntroFade 0.8s ease 1.2s forwards;
+  pointer-events: none;
+}
+.accent-line-hr .line {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 1px;
+}
+.accent-line-hr .dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(250,30,78,0.4);
+  animation: hrDotPulse 2.5s ease-in-out infinite;
+}
+@keyframes hrDotPulse {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.6); opacity: 1; }
+}
+
+/* ===== STATUS BAR ===== */
+.status-hr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  opacity: 0;
+  animation: hrIntroFade 0.8s ease 2.0s forwards;
+  pointer-events: none;
+}
+.status-hr .bar {
+  width: 80px; height: 3px;
+  background: rgba(0,255,136,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.status-hr .bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--green));
+  animation: hrBarScan 2.5s ease-in-out infinite;
+  width: 100%;
+  border-radius: 2px;
+}
+@keyframes hrBarScan {
+  0% { width: 0%; opacity: 0.3; }
+  50% { width: 100%; opacity: 1; }
+  100% { width: 0%; opacity: 0.3; }
+}
+.status-hr .label {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ===== NANOBOT TEXT EFFECT ===== */
+.nanobot-title .char {
+  display: inline-block;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nanobot-title .char.nanobot-disperse {
+  opacity: 0;
+  transform: translate(calc(var(--dx,0)*1px), calc(var(--dy,0)*1px)) scale(0.3) rotate(calc(var(--dr,0)*1deg));
+  filter: blur(8px) brightness(2);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nanobot-title .char.nanobot-reconstruct {
+  opacity: 1;
+  transform: translate(0,0) scale(1) rotate(0deg);
+  filter: blur(0) brightness(1);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== EXPLOSION CONFETTI ===== */
+.confetti-piece {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ===== BUTTON RIPPLE ===== */
+.ripple-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(250,30,78,0.25);
+  transform: scale(0);
+  animation: hrRipple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes hrRipple { to { transform: scale(4); opacity: 0; } }
+
+/* ===== SHARED KEYFRAMES ===== */
+@keyframes hrIntroFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
